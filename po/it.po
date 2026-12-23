@@ -1,0 +1,257 @@
+msgid ""
+msgstr ""
+"Report-Msgid-Bugs-To: https://github.com/stefanofoti/gnome-magic-osk/issues\n"
+"Language: it\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Natural (as in GNOME)"
+msgstr "Naturale (come GNOME)"
+
+msgid "Stretched"
+msgstr "Estesa"
+
+msgid "Full width"
+msgstr "Tutta la larghezza"
+
+msgid "Automatic"
+msgstr "Automatica"
+
+msgid "Always"
+msgstr "Sempre"
+
+msgid "Manual only"
+msgstr "Solo a mano"
+
+msgid "Automatic choice"
+msgstr "Scelta automatica"
+
+msgid "Italian"
+msgstr "Italiano"
+
+msgid "English (US)"
+msgstr "Inglese (Stati Uniti)"
+
+msgid "German"
+msgstr "Tedesco"
+
+msgid "Spanish"
+msgstr "Spagnolo"
+
+msgid "Portuguese"
+msgstr "Portoghese"
+
+msgid "French (QWERTY)"
+msgstr "Francese (QWERTY)"
+
+msgid "Keyboard"
+msgstr "Tastiera"
+
+msgid "Layout"
+msgstr "Layout"
+
+msgid "Single layout"
+msgstr "Layout unico"
+
+msgid "The same layout in every field and with every language"
+msgstr "Sempre lo stesso layout, in ogni campo e con ogni lingua"
+
+msgid "Keyboard layout"
+msgstr "Layout della tastiera"
+
+msgid ""
+"Automatic choice: the language of your first input source, otherwise English "
+"(US)"
+msgstr ""
+"Scelta automatica: la lingua della prima sorgente di immissione, altrimenti "
+"inglese (Stati Uniti)"
+
+msgid "Number row"
+msgstr "Riga dei numeri"
+
+msgid ""
+"When off, digits are in ?123 and in the long press of the top letters, and "
+"the keyboard is lower"
+msgstr ""
+"Se disattivata, le cifre sono in ?123 e tenendo premute le lettere della "
+"prima riga, e la tastiera è più bassa"
+
+msgid "Open ?123 in numeric fields"
+msgstr "Apri ?123 nei campi numerici"
+
+msgid "Number, phone, digit and PIN fields"
+msgstr "Campi per numeri, telefono, cifre e PIN"
+
+msgid "Size"
+msgstr "Dimensioni"
+
+msgid "Width in landscape"
+msgstr "Larghezza in orizzontale"
+
+msgid "Width in portrait"
+msgstr "Larghezza in verticale"
+
+msgid "Stretch factor"
+msgstr "Fattore di estensione"
+
+msgid "For the “Stretched” width: multiple of the natural width"
+msgstr "Per la larghezza «Estesa»: multiplo della larghezza naturale"
+
+msgid "Numeric layouts at natural width"
+msgstr "Layout numerici alla larghezza naturale"
+
+msgid ""
+"Without the single layout: number, phone and digit layouts are not widened"
+msgstr "Senza layout unico: numeri, telefono e cifre non si allargano"
+
+msgid "Height in landscape"
+msgstr "Altezza in orizzontale"
+
+msgid "Fraction of the screen height"
+msgstr "Frazione dell'altezza dello schermo"
+
+msgid "Height in portrait"
+msgstr "Altezza in verticale"
+
+msgid "Fraction of the rotated screen height"
+msgstr "Frazione dell'altezza dello schermo ruotato"
+
+msgid "Suggestion bar"
+msgstr "Barra dei suggerimenti"
+
+msgid "Completes words with ibus-typing-booster, if installed; takes height above the keys"
+msgstr "Completa le parole con ibus-typing-booster, se installato; occupa altezza sopra i tasti"
+
+msgid "Appearance"
+msgstr "Aspetto"
+
+msgid "Space between keys"
+msgstr "Spazio tra i tasti"
+
+msgid "Pixels"
+msgstr "Pixel"
+
+msgid "Key corners"
+msgstr "Angoli dei tasti"
+
+msgid "Radius in pixels, 0 = sharp corners"
+msgstr "Raggio in pixel, 0 = angoli vivi"
+
+msgid "Font size"
+msgstr "Dimensione dei caratteri"
+
+msgid "Text and icons on the keys"
+msgstr "Testo e icone dei tasti"
+
+msgid "Hints on keys"
+msgstr "Suggerimenti sui tasti"
+
+msgid "Accented vowel and Shift character, in small"
+msgstr "Accento sulle vocali e carattere di Maiusc, in piccolo"
+
+msgid "Highlight digits in numeric fields"
+msgstr "Cifre in evidenza nei campi numerici"
+
+msgid "Number, phone, digit and PIN fields: digit keys use the accent colour"
+msgstr "Numeri, telefono, cifre e PIN: tasti delle cifre col colore d'accento"
+
+msgid "Special keys"
+msgstr "Tasti speciali"
+
+msgid "Tap on Super opens the overview"
+msgstr "Tocco su Super: panoramica"
+
+msgid "With a long press Super applies to the next key"
+msgstr "Con la pressione lunga Super vale per il tasto successivo"
+
+msgid "Lock with a double tap"
+msgstr "Blocco con doppio tocco"
+
+msgid "Ctrl and Alt stay active until tapped again"
+msgstr "Ctrl e Alt restano attivi finché non li si tocca di nuovo"
+
+msgid "Repeat held keys"
+msgstr "Ripetizione dei tasti tenuti"
+
+msgid "Arrows, Delete and space"
+msgstr "Frecce, Canc e spazio"
+
+msgid "Move the cursor with the space bar"
+msgstr "Sposta il cursore con la barra spaziatrice"
+
+msgid "Slide left or right on it; with Shift the text is selected"
+msgstr "Scorri a sinistra o a destra; con Maiusc selezioni il testo"
+
+msgid "Back to the letters after a symbol"
+msgstr "Torna alle lettere dopo un simbolo"
+
+msgid "In ?123, with a space after a symbol; not after digits"
+msgstr "In ?123, con uno spazio dopo un simbolo; non dopo le cifre"
+
+msgid "Opening"
+msgstr "Comparsa"
+
+msgid "Keyboard opening"
+msgstr "Apertura della tastiera"
+
+msgid ""
+"Automatic: with a touchscreen. Manual only: swipe from the bottom edge or "
+"panel button"
+msgstr ""
+"Automatica: con lo schermo touch. Solo a mano: gesto dal bordo inferiore o "
+"pulsante nel pannello"
+
+msgid "Panel button"
+msgstr "Pulsante nel pannello"
+
+msgid "Opens and closes the keyboard, even with a physical keyboard attached"
+msgstr "Apre e chiude la tastiera, anche con la tastiera fisica collegata"
+
+msgid "Fix the on-screen keyboard in Chrome"
+msgstr "Applica fix per supporto OSK in Chrome"
+
+msgid "Opens the keyboard when you tap a text field"
+msgstr "Apre la tastiera quando tocchi un campo di testo"
+
+msgid "Restore defaults"
+msgstr "Ripristina valori originali"
+
+msgid "All settings go back to their default values"
+msgstr "Tutte le impostazioni tornano a quelle predefinite"
+
+msgid "Restore"
+msgstr "Ripristina"
+
+msgid "Restore defaults?"
+msgstr "Ripristinare i valori originali?"
+
+msgid "The excluded apps and the layout folder are cleared too."
+msgstr "Vengono cancellate anche le app escluse e la cartella dei layout."
+
+msgid "Cancel"
+msgstr "Annulla"
+
+msgid "Folder of personal layouts (empty: default)"
+msgstr "Cartella dei layout personali (vuota: predefinita)"
+
+msgid "Excluded apps"
+msgstr "App escluse"
+
+msgid ""
+"The keyboard does not open by itself in these apps; it can still be opened "
+"manually"
+msgstr "La tastiera non si apre da sola in queste app; resta apribile a mano"
+
+msgid "Add app"
+msgstr "Aggiungi app"
+
+msgid "No excluded apps"
+msgstr "Nessuna app esclusa"
+
+msgid "Remove"
+msgstr "Togli"
+
+msgid "Search"
+msgstr "Cerca"
+
+msgid "On-screen keyboard"
+msgstr "Tastiera a schermo"

@@ -1,0 +1,310 @@
+{
+  "levels": [
+    {
+      "level": "default",
+      "mode": "default",
+      "rows": [
+        [
+          {"label": "Tab", "keyval": "0xff09", "width": 3},
+          {"strings": ["q", "1"], "width": 2},
+          {"strings": ["w", "2"], "width": 2},
+          {"strings": ["e", "3", "é", "è", "ê", "ë", "€"], "width": 2},
+          {"strings": ["r", "4"], "width": 2},
+          {"strings": ["t", "5"], "width": 2},
+          {"strings": ["y", "6", "ÿ", "ý"], "width": 2},
+          {"strings": ["u", "7", "ù", "û", "ü", "ú"], "width": 2},
+          {"strings": ["i", "8", "î", "ï", "ì", "í"], "width": 2},
+          {"strings": ["o", "9", "ô", "œ", "ò", "ó", "ö", "õ", "ø", "º"], "width": 2},
+          {"strings": ["p", "0"], "width": 2},
+          {"action": "delete", "iconName": "osk-delete-symbolic", "width": 3}
+        ],
+        [
+          {"action": "levelSwitch", "iconName": "osk-caps-lock-symbolic", "level": "caps", "width": 3.5},
+          {"strings": ["a", "à", "â", "æ", "á", "ä", "ã", "å", "ª"], "width": 2},
+          {"strings": ["s", "ß", "š", "ś"], "width": 2},
+          {"strings": ["d"], "width": 2},
+          {"strings": ["f"], "width": 2},
+          {"strings": ["g"], "width": 2},
+          {"strings": ["h"], "width": 2},
+          {"strings": ["j"], "width": 2},
+          {"strings": ["k"], "width": 2},
+          {"strings": ["l", "ł"], "width": 2},
+          {"iconName": "osk-enter-symbolic", "keyval": "0xff0d", "width": 4.5}
+        ],
+        [
+          {"action": "levelSwitch", "iconName": "osk-shift-symbolic", "level": "shift", "width": 2},
+          {"strings": ["'", "’", "‘", "«", "»", "\""], "width": 2},
+          {"strings": ["z", "ž", "ż"], "width": 2},
+          {"strings": ["x"], "width": 2},
+          {"strings": ["c", "ç", "ć", "č"], "width": 2},
+          {"strings": ["v"], "width": 2},
+          {"strings": ["b"], "width": 2},
+          {"strings": ["n", "ñ"], "width": 2},
+          {"strings": ["m"], "width": 2},
+          {"strings": [",", ";", ":"], "width": 2},
+          {"strings": [".", "?", "!", "@", "-", "/", "…"], "width": 2},
+          {"iconName": "go-up-symbolic", "keyval": "0xff52", "width": 2},
+          {"action": "levelSwitch", "iconName": "osk-shift-symbolic", "level": "shift", "width": 2}
+        ],
+        [
+          {"action": "modifier", "label": "Ctrl", "keyval": "0xffe3", "width": 2},
+          {"action": "modifier", "iconName": "view-app-grid-symbolic", "keyval": "0xffeb", "width": 2},
+          {"action": "modifier", "label": "Alt", "keyval": "0xffe9", "width": 2},
+          {"action": "levelSwitch", "label": "?123", "level": "opt", "width": 2},
+          {"strings": [" "], "width": 8},
+          {"action": "emoji", "iconName": "osk-emoji-picker-symbolic", "width": 2},
+          {"action": "hide", "iconName": "osk-hide-symbolic", "width": 2},
+          {"iconName": "go-previous-symbolic", "keyval": "0xff51", "width": 2},
+          {"iconName": "go-down-symbolic", "keyval": "0xff54", "width": 2},
+          {"iconName": "go-next-symbolic", "keyval": "0xff53", "width": 2}
+        ]
+      ]
+    },
+    {
+      "level": "shift",
+      "mode": "latched",
+      "rows": [
+        [
+          {"label": "Tab", "keyval": "0xff09", "width": 3},
+          {"strings": ["Q", "1"], "width": 2},
+          {"strings": ["W", "2"], "width": 2},
+          {"strings": ["E", "3", "É", "È", "Ê", "Ë", "€"], "width": 2},
+          {"strings": ["R", "4"], "width": 2},
+          {"strings": ["T", "5"], "width": 2},
+          {"strings": ["Y", "6", "Ÿ", "Ý"], "width": 2},
+          {"strings": ["U", "7", "Ù", "Û", "Ü", "Ú"], "width": 2},
+          {"strings": ["I", "8", "Î", "Ï", "Ì", "Í"], "width": 2},
+          {"strings": ["O", "9", "Ô", "Œ", "Ò", "Ó", "Ö", "Õ", "Ø", "º"], "width": 2},
+          {"strings": ["P", "0"], "width": 2},
+          {"action": "delete", "iconName": "osk-delete-symbolic", "width": 3}
+        ],
+        [
+          {"action": "levelSwitch", "iconName": "osk-caps-lock-symbolic", "level": "caps", "width": 3.5},
+          {"strings": ["A", "À", "Â", "Æ", "Á", "Ä", "Ã", "Å", "ª"], "width": 2},
+          {"strings": ["S", "ß", "Š", "Ś"], "width": 2},
+          {"strings": ["D"], "width": 2},
+          {"strings": ["F"], "width": 2},
+          {"strings": ["G"], "width": 2},
+          {"strings": ["H"], "width": 2},
+          {"strings": ["J"], "width": 2},
+          {"strings": ["K"], "width": 2},
+          {"strings": ["L", "Ł"], "width": 2},
+          {"iconName": "osk-enter-symbolic", "keyval": "0xff0d", "width": 4.5}
+        ],
+        [
+          {"action": "levelSwitch", "iconName": "osk-shift-symbolic", "level": "default", "width": 2},
+          {"strings": ["\"", "“", "”"], "width": 2},
+          {"strings": ["Z", "Ž", "Ż"], "width": 2},
+          {"strings": ["X"], "width": 2},
+          {"strings": ["C", "Ç", "Ć", "Č"], "width": 2},
+          {"strings": ["V"], "width": 2},
+          {"strings": ["B"], "width": 2},
+          {"strings": ["N", "Ñ"], "width": 2},
+          {"strings": ["M"], "width": 2},
+          {"strings": ["<"], "width": 2},
+          {"strings": [">"], "width": 2},
+          {"iconName": "go-up-symbolic", "keyval": "0xff52", "width": 2},
+          {"action": "levelSwitch", "iconName": "osk-shift-symbolic", "level": "default", "width": 2}
+        ],
+        [
+          {"action": "modifier", "label": "Ctrl", "keyval": "0xffe3", "width": 2},
+          {"action": "modifier", "iconName": "view-app-grid-symbolic", "keyval": "0xffeb", "width": 2},
+          {"action": "modifier", "label": "Alt", "keyval": "0xffe9", "width": 2},
+          {"action": "levelSwitch", "label": "?123", "level": "opt", "width": 2},
+          {"strings": [" "], "width": 8},
+          {"action": "emoji", "iconName": "osk-emoji-picker-symbolic", "width": 2},
+          {"action": "hide", "iconName": "osk-hide-symbolic", "width": 2},
+          {"iconName": "go-previous-symbolic", "keyval": "0xff51", "width": 2},
+          {"iconName": "go-down-symbolic", "keyval": "0xff54", "width": 2},
+          {"iconName": "go-next-symbolic", "keyval": "0xff53", "width": 2}
+        ]
+      ]
+    },
+    {
+      "level": "caps",
+      "mode": "locked",
+      "rows": [
+        [
+          {"label": "Tab", "keyval": "0xff09", "width": 3},
+          {"strings": ["Q", "1"], "width": 2},
+          {"strings": ["W", "2"], "width": 2},
+          {"strings": ["E", "3", "É", "È", "Ê", "Ë", "€"], "width": 2},
+          {"strings": ["R", "4"], "width": 2},
+          {"strings": ["T", "5"], "width": 2},
+          {"strings": ["Y", "6", "Ÿ", "Ý"], "width": 2},
+          {"strings": ["U", "7", "Ù", "Û", "Ü", "Ú"], "width": 2},
+          {"strings": ["I", "8", "Î", "Ï", "Ì", "Í"], "width": 2},
+          {"strings": ["O", "9", "Ô", "Œ", "Ò", "Ó", "Ö", "Õ", "Ø", "º"], "width": 2},
+          {"strings": ["P", "0"], "width": 2},
+          {"action": "delete", "iconName": "osk-delete-symbolic", "width": 3}
+        ],
+        [
+          {"action": "levelSwitch", "iconName": "osk-caps-lock-symbolic", "level": "default", "width": 3.5},
+          {"strings": ["A", "À", "Â", "Æ", "Á", "Ä", "Ã", "Å", "ª"], "width": 2},
+          {"strings": ["S", "ß", "Š", "Ś"], "width": 2},
+          {"strings": ["D"], "width": 2},
+          {"strings": ["F"], "width": 2},
+          {"strings": ["G"], "width": 2},
+          {"strings": ["H"], "width": 2},
+          {"strings": ["J"], "width": 2},
+          {"strings": ["K"], "width": 2},
+          {"strings": ["L", "Ł"], "width": 2},
+          {"iconName": "osk-enter-symbolic", "keyval": "0xff0d", "width": 4.5}
+        ],
+        [
+          {"action": "levelSwitch", "iconName": "osk-shift-symbolic", "level": "default", "width": 2},
+          {"strings": ["'", "’", "‘", "«", "»", "\""], "width": 2},
+          {"strings": ["Z", "Ž", "Ż"], "width": 2},
+          {"strings": ["X"], "width": 2},
+          {"strings": ["C", "Ç", "Ć", "Č"], "width": 2},
+          {"strings": ["V"], "width": 2},
+          {"strings": ["B"], "width": 2},
+          {"strings": ["N", "Ñ"], "width": 2},
+          {"strings": ["M"], "width": 2},
+          {"strings": [",", ";", ":"], "width": 2},
+          {"strings": [".", "?", "!", "@", "-", "/", "…"], "width": 2},
+          {"iconName": "go-up-symbolic", "keyval": "0xff52", "width": 2},
+          {"action": "levelSwitch", "iconName": "osk-shift-symbolic", "level": "default", "width": 2}
+        ],
+        [
+          {"action": "modifier", "label": "Ctrl", "keyval": "0xffe3", "width": 2},
+          {"action": "modifier", "iconName": "view-app-grid-symbolic", "keyval": "0xffeb", "width": 2},
+          {"action": "modifier", "label": "Alt", "keyval": "0xffe9", "width": 2},
+          {"action": "levelSwitch", "label": "?123", "level": "opt", "width": 2},
+          {"strings": [" "], "width": 8},
+          {"action": "emoji", "iconName": "osk-emoji-picker-symbolic", "width": 2},
+          {"action": "hide", "iconName": "osk-hide-symbolic", "width": 2},
+          {"iconName": "go-previous-symbolic", "keyval": "0xff51", "width": 2},
+          {"iconName": "go-down-symbolic", "keyval": "0xff54", "width": 2},
+          {"iconName": "go-next-symbolic", "keyval": "0xff53", "width": 2}
+        ]
+      ]
+    },
+    {
+      "level": "opt",
+      "mode": "locked",
+      "rows": [
+        [
+          {"label": "Esc", "keyval": "0xff1b", "width": 2},
+          {"strings": ["@"], "width": 2},
+          {"strings": ["#"], "width": 2},
+          {"strings": ["$", "€", "£", "¥"], "width": 2},
+          {"strings": ["%"], "width": 2},
+          {"strings": ["="], "width": 2},
+          {"strings": ["+", "±"], "width": 2},
+          {"strings": ["7"], "width": 2},
+          {"strings": ["8"], "width": 2},
+          {"strings": ["9"], "width": 2},
+          {"strings": ["/"], "width": 2},
+          {"action": "delete", "iconName": "osk-delete-symbolic", "width": 4}
+        ],
+        [
+          {"label": "Tab", "keyval": "0xff09", "width": 2},
+          {"strings": ["("], "width": 2},
+          {"strings": [")"], "width": 2},
+          {"strings": ["["], "width": 2},
+          {"strings": ["]"], "width": 2},
+          {"strings": ["{"], "width": 2},
+          {"strings": ["}"], "width": 2},
+          {"strings": ["4"], "width": 2},
+          {"strings": ["5"], "width": 2},
+          {"strings": ["6"], "width": 2},
+          {"strings": ["*"], "width": 2},
+          {"iconName": "osk-enter-symbolic", "keyval": "0xff0d", "width": 4}
+        ],
+        [
+          {"action": "levelSwitch", "label": "F1-12", "level": "opt+shift", "width": 2},
+          {"strings": ["'", "`", "´"], "width": 2},
+          {"strings": ["\""], "width": 2},
+          {"strings": [":"], "width": 2},
+          {"strings": [";"], "width": 2},
+          {"strings": ["!"], "width": 2},
+          {"strings": ["?"], "width": 2},
+          {"strings": ["1"], "width": 2},
+          {"strings": ["2"], "width": 2},
+          {"strings": ["3"], "width": 2},
+          {"strings": ["-", "–", "—"], "width": 2},
+          {"iconName": "go-up-symbolic", "keyval": "0xff52", "width": 2},
+          {"action": "modifier", "iconName": "osk-shift-symbolic", "keyval": "0xffe1", "width": 2}
+        ],
+        [
+          {"action": "modifier", "label": "Ctrl", "keyval": "0xffe3", "width": 2},
+          {"action": "modifier", "iconName": "view-app-grid-symbolic", "keyval": "0xffeb", "width": 2},
+          {"action": "modifier", "label": "Alt", "keyval": "0xffe9", "width": 2},
+          {"action": "levelSwitch", "label": "ABC", "level": "default", "width": 2},
+          {"strings": [" "], "width": 4},
+          {"action": "hide", "iconName": "osk-hide-symbolic", "width": 2},
+          {"strings": [","], "width": 2},
+          {"strings": ["0", "°"], "width": 2},
+          {"strings": ["."], "width": 2},
+          {"iconName": "go-previous-symbolic", "keyval": "0xff51", "width": 2},
+          {"iconName": "go-down-symbolic", "keyval": "0xff54", "width": 2},
+          {"iconName": "go-next-symbolic", "keyval": "0xff53", "width": 2}
+        ]
+      ]
+    },
+    {
+      "level": "opt+shift",
+      "mode": "locked",
+      "rows": [
+        [
+          {"label": "Esc", "keyval": "0xff1b", "width": 2},
+          {"label": "F1", "keyval": "0xffbe", "width": 2},
+          {"label": "F2", "keyval": "0xffbf", "width": 2},
+          {"label": "F3", "keyval": "0xffc0", "width": 2},
+          {"label": "F4", "keyval": "0xffc1", "width": 2},
+          {"label": "F5", "keyval": "0xffc2", "width": 2},
+          {"label": "F6", "keyval": "0xffc3", "width": 2},
+          {"label": "Suppr", "keyval": "0xffff", "width": 2},
+          {"label": "Home", "keyval": "0xff50", "width": 2},
+          {"label": "PgUp", "keyval": "0xff55", "width": 2},
+          {"strings": ["€", "£", "¥"], "width": 2},
+          {"action": "delete", "iconName": "osk-delete-symbolic", "width": 4}
+        ],
+        [
+          {"label": "Tab", "keyval": "0xff09", "width": 2},
+          {"label": "F7", "keyval": "0xffc4", "width": 2},
+          {"label": "F8", "keyval": "0xffc5", "width": 2},
+          {"label": "F9", "keyval": "0xffc6", "width": 2},
+          {"label": "F10", "keyval": "0xffc7", "width": 2},
+          {"label": "F11", "keyval": "0xffc8", "width": 2},
+          {"label": "F12", "keyval": "0xffc9", "width": 2},
+          {"label": "Ins", "keyval": "0xff63", "width": 2},
+          {"label": "End", "keyval": "0xff57", "width": 2},
+          {"label": "PgDn", "keyval": "0xff56", "width": 2},
+          {"strings": ["^"], "width": 2},
+          {"iconName": "osk-enter-symbolic", "keyval": "0xff0d", "width": 4}
+        ],
+        [
+          {"action": "levelSwitch", "label": "?123", "level": "opt", "width": 2},
+          {"strings": ["<"], "width": 2},
+          {"strings": [">"], "width": 2},
+          {"strings": ["\\"], "width": 2},
+          {"strings": ["|"], "width": 2},
+          {"strings": ["~"], "width": 2},
+          {"strings": ["`"], "width": 2},
+          {"strings": ["&"], "width": 2},
+          {"strings": ["_"], "width": 2},
+          {"strings": ["°"], "width": 2},
+          {"strings": ["§"], "width": 2},
+          {"iconName": "go-up-symbolic", "keyval": "0xff52", "width": 2},
+          {"action": "modifier", "iconName": "osk-shift-symbolic", "keyval": "0xffe1", "width": 2}
+        ],
+        [
+          {"action": "modifier", "label": "Ctrl", "keyval": "0xffe3", "width": 2},
+          {"action": "modifier", "iconName": "view-app-grid-symbolic", "keyval": "0xffeb", "width": 2},
+          {"action": "modifier", "label": "Alt", "keyval": "0xffe9", "width": 2},
+          {"action": "levelSwitch", "label": "ABC", "level": "default", "width": 2},
+          {"strings": [" "], "width": 8},
+          {"action": "emoji", "iconName": "osk-emoji-picker-symbolic", "width": 2},
+          {"action": "hide", "iconName": "osk-hide-symbolic", "width": 2},
+          {"iconName": "go-previous-symbolic", "keyval": "0xff51", "width": 2},
+          {"iconName": "go-down-symbolic", "keyval": "0xff54", "width": 2},
+          {"iconName": "go-next-symbolic", "keyval": "0xff53", "width": 2}
+        ]
+      ]
+    }
+  ],
+  "locale": "fr",
+  "name": "Français (gnome-magic-osk)"
+}

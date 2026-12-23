@@ -1,0 +1,11 @@
+# Image for the automatic tests: headless GNOME Shell on a private bus.
+# glib2-devel, python3 and tar also allow building the zip (tools/container-build.sh) with no tools on the host.
+ARG IMAGE=registry.fedoraproject.org/fedora:44
+FROM ${IMAGE}
+RUN dnf -y install --setopt=install_weak_deps=False \
+        gnome-shell dbus-daemon dbus-tools glib2 gsettings-desktop-schemas mesa-dri-drivers mesa-libEGL \
+        xorg-x11-server-Xwayland procps-ng dconf unzip glib2-devel python3 tar gettext \
+    && dnf clean all
+RUN useradd -m tester
+USER tester
+WORKDIR /home/tester

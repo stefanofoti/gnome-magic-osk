@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Extension settings. -->
+<schemalist>
+  <enum id="org.gnome.shell.extensions.gnome-magic-osk.WidthMode">
+    <value nick="natural" value="0"/>
+    <value nick="stretch" value="1"/>
+    <value nick="fill" value="2"/>
+  </enum>
+
+  <enum id="org.gnome.shell.extensions.gnome-magic-osk.ShowMode">
+    <value nick="auto" value="0"/>
+    <value nick="always" value="1"/>
+    <value nick="never" value="2"/>
+  </enum>
+
+  <schema id="org.gnome.shell.extensions.gnome-magic-osk" path="/org/gnome/shell/extensions/gnome-magic-osk/">
+    <key name="fixed-layout" type="b">
+      <default>true</default>
+      <summary>Single layout</summary>
+      <description>Always use the same layout, whatever the active language and the type of field.</description>
+    </key>
+    <key name="fixed-layout-name" type="s">
+      <default>'auto'</default>
+      <summary>Name of the single layout</summary>
+      <description>auto (the language of the first input source, otherwise US English), gnome-magic-osk- followed by it, us, de, es, pt or fr, or the name of a personal layout.</description>
+    </key>
+    <key name="number-row" type="b">
+      <default>false</default>
+      <summary>Number row</summary>
+      <description>With the single layout: row of digits above the letters. When off, the variant of the layout named with -compact at the end is used, if there is one: the digits are in ?123 and in the long press of the top row of letters, and the keyboard is lower.</description>
+    </key>
+    <key name="width-mode-landscape" enum="org.gnome.shell.extensions.gnome-magic-osk.WidthMode">
+      <default>'fill'</default>
+      <summary>Width in landscape</summary>
+      <description>natural: as in GNOME; stretch: layout proportions times a factor; fill: full width.</description>
+    </key>
+    <key name="width-mode-portrait" enum="org.gnome.shell.extensions.gnome-magic-osk.WidthMode">
+      <default>'fill'</default>
+      <summary>Width in portrait</summary>
+      <description>As the width in landscape, with the screen in portrait.</description>
+    </key>
+    <key name="stretch-factor" type="d">
+      <range min="1.0" max="3.0"/>
+      <default>2.0</default>
+      <summary>Stretch factor</summary>
+      <description>In stretch mode the keyboard is as wide as the natural layout times this factor.</description>
+    </key>
+    <key name="stretch-exclude-special" type="b">
+      <default>true</default>
+      <summary>Numeric layouts at natural width</summary>
+      <description>With the single layout off, the GNOME layouts for numbers, phone and digits are not widened.</description>
+    </key>
+    <key name="height-landscape" type="d">
+      <range min="0.20" max="0.50"/>
+      <default>0.40</default>
+      <summary>Height in landscape</summary>
+      <description>Fraction of the monitor height.</description>
+    </key>
+    <key name="height-portrait" type="d">
+      <range min="0.15" max="0.50"/>
+      <default>0.22</default>
+      <summary>Height in portrait</summary>
+      <description>Fraction of the monitor height with the screen in portrait.</description>
+    </key>
+    <key name="show-suggestions" type="b">
+      <default>true</default>
+      <summary>Suggestion bar</summary>
+      <description>Show the suggestion bar above the keys and let ibus-typing-booster, if installed, complete the words. When off, characters go to the app one by one.</description>
+    </key>
+    <key name="key-gap" type="i">
+      <range min="0" max="8"/>
+      <default>2</default>
+      <summary>Space between keys</summary>
+      <description>Space around each key, in logical pixels.</description>
+    </key>
+    <key name="key-radius" type="i">
+      <range min="0" max="24"/>
+      <default>4</default>
+      <summary>Radius of the key corners</summary>
+      <description>Rounding of the key corners, in logical pixels; 0 = sharp corners.</description>
+    </key>
+    <key name="font-scale" type="d">
+      <range min="0.8" max="1.5"/>
+      <default>1.0</default>
+      <summary>Font size</summary>
+      <description>Scale of the text and icons on the keys.</description>
+    </key>
+    <key name="show-hints" type="b">
+      <default>true</default>
+      <summary>Hints on keys</summary>
+      <description>Show in small the first variant on vowels and the Shift character on keys that are not letters.</description>
+    </key>
+    <key name="modifier-lock-on-double-tap" type="b">
+      <default>true</default>
+      <summary>Lock modifiers with a double tap</summary>
+      <description>A double tap on Ctrl or Alt keeps it active until it is tapped again.</description>
+    </key>
+    <key name="super-tap-overview" type="b">
+      <default>true</default>
+      <summary>Tap on Super opens the overview</summary>
+      <description>A tap on Super opens or closes the overview; with a long press Super applies to the next key.</description>
+    </key>
+    <key name="symbols-return" type="b">
+      <default>true</default>
+      <summary>Back to the letters after a symbol</summary>
+      <description>On the symbol pages, a space right after a symbol goes back to the letters. Not after a digit, nor in numeric fields, passwords and the unlock screen.</description>
+    </key>
+    <key name="space-cursor" type="b">
+      <default>true</default>
+      <summary>Cursor with the space bar</summary>
+      <description>Sliding on the space bar moves the cursor to the left or to the right.</description>
+    </key>
+    <key name="key-repeat" type="b">
+      <default>true</default>
+      <summary>Repeat held keys</summary>
+      <description>Arrows, Delete and space repeat while held.</description>
+    </key>
+    <key name="user-layouts-dir" type="s">
+      <default>''</default>
+      <summary>Folder of personal layouts</summary>
+      <description>A &lt;layout name&gt;.json file in this folder replaces the built-in layout; empty = ~/.local/share/gnome-magic-osk/layouts.</description>
+    </key>
+    <key name="numeric-symbols" type="b">
+      <default>true</default>
+      <summary>Symbols in numeric fields</summary>
+      <description>With the single layout: in number, phone, digit and PIN fields the keyboard starts from the page with the numeric keypad (?123).</description>
+    </key>
+    <key name="numeric-hint" type="b">
+      <default>false</default>
+      <summary>Highlight digits in numeric fields</summary>
+      <description>In number, phone, digit and PIN fields the digit keys use the accent colour, without changing layout.</description>
+    </key>
+    <key name="show-mode" enum="org.gnome.shell.extensions.gnome-magic-osk.ShowMode">
+      <default>'auto'</default>
+      <summary>Keyboard opening</summary>
+      <description>auto: as in GNOME (touchscreen); always: also with mouse and physical keyboard; never: only manually, with the swipe from the bottom edge or the panel button. The system key screen-keyboard-enabled does not change.</description>
+    </key>
+    <key name="panel-button" type="b">
+      <default>false</default>
+      <summary>Panel button</summary>
+      <description>Button in the top bar that opens and closes the keyboard, in every mode.</description>
+    </key>
+    <key name="chrome-osk-fix" type="b">
+      <default>false</default>
+      <summary>Fix for the keyboard in Chrome</summary>
+      <description>Open the keyboard when a text field is tapped in Google Chrome or Chromium, which do not ask GNOME for it.</description>
+    </key>
+    <key name="blocked-apps" type="as">
+      <default>[]</default>
+      <summary>Excluded apps</summary>
+      <description>Apps (.desktop file id) in which the keyboard does not open by itself; it can still be opened manually.</description>
+    </key>
+  </schema>
+</schemalist>

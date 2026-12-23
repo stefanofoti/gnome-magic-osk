@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>OSK</title>
+<style>
+  body { margin: 0; font: 20px sans-serif; height: 3000px; }
+  input, textarea, button, #blank { position: absolute; box-sizing: border-box; font: 20px sans-serif; }
+  #a      { left: 100px; top:  40px; width: 600px; height: 60px; }
+  #b      { left: 100px; top: 140px; width: 600px; height: 90px; }
+  #pwd    { left: 100px; top: 260px; width: 600px; height: 60px; }
+  #button { left: 900px; top:  40px; width: 300px; height: 60px; }
+  #none   { left: 900px; top: 140px; width: 300px; height: 60px; }
+  #blank  { left: 900px; top: 300px; width: 600px; height: 200px; background: #eee; }
+</style>
+<input id="a" type="text" autocomplete="off" autocapitalize="off" placeholder="field A">
+<textarea id="b" autocapitalize="off" placeholder="field B"></textarea>
+<input id="pwd" type="password" placeholder="password">
+<button id="button">button</button>
+<input id="none" type="text" inputmode="none" placeholder="inputmode none">
+<div id="blank">area without fields</div>
+<script>
+  // the state of the page reaches the test in the window title (no DevTools)
+  const ids = ['a', 'b', 'pwd', 'button', 'none', 'blank'];
+  const report = () => {
+    const r = {};
+    for (const id of ids) {
+      const b = document.getElementById(id).getBoundingClientRect();
+      r[id] = [Math.round(b.x + b.width / 2), Math.round(b.y + b.height / 2)];
+    }
+    const e = document.activeElement;
+    document.title = 'OSK|' + JSON.stringify({
+      f: e && e !== document.body ? e.id : '', page: document.hasFocus(),
+      a: document.getElementById('a').value, b: document.getElementById('b').value,
+      y: Math.round(scrollY), w: innerWidth, h: innerHeight, r}) + '|';
+  };
+  for (const t of ['focus', 'blur', 'focusin', 'focusout', 'input', 'scroll', 'resize'])
+    window.addEventListener(t, () => setTimeout(report, 0), true);
+  report();
+</script>
+</html>

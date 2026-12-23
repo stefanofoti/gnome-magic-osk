@@ -1,0 +1,29 @@
+# Test environment of chrome-osk-fix: Fedora with GNOME Shell and Mutter, IBus, Google Chrome, Chromium, Firefox and
+# GTK4. Only for the tests: it is not part of the extension package.
+ARG IMAGE=registry.fedoraproject.org/fedora:45
+FROM ${IMAGE}
+# Optional: a fixed mirror (for networks that only allow some sites), for example
+# https://dl.fedoraproject.org/pub/fedora/linux
+ARG FEDORA_MIRROR=
+# in Fedora 45 the repositories are in /usr/share/dnf5/repos.d, earlier in /etc/yum.repos.d
+RUN if [ -n "$FEDORA_MIRROR" ]; then \
+        for f in /usr/share/dnf5/repos.d/fedora.repo /usr/share/dnf5/repos.d/fedora-updates.repo \
+                 /etc/yum.repos.d/fedora.repo /etc/yum.repos.d/fedora-updates.repo; do \
+            [ -f "$f" ] || continue; \
+            sed -i -e 's|^metalink=|#metalink=|' \
+                   -e "s|^#baseurl=http://download.example/pub/fedora/linux|baseurl=$FEDORA_MIRROR|" "$f"; \
+        done; \
+        rm -f /usr/share/dnf5/repos.d/fedora-cisco-openh264.repo /etc/yum.repos.d/fedora-cisco-openh264.repo; \
+    fi
+RUN printf '%s\n' '[google-chrome]' 'name=google-chrome' \
+        'baseurl=https://dl.google.com/linux/chrome/rpm/stable/x86_64' 'enabled=1' 'gpgcheck=1' \
+        'gpgkey=https://dl.google.com/linux/linux_signing_key.pub' > /etc/yum.repos.d/google-chrome.repo
+RUN dnf -y install --setopt=install_weak_deps=False \
+        gnome-shell mutter ibus ibus-gtk4 gjs gtk4 libadwaita python3 python3-gobject at-spi2-core \
+        google-chrome-stable chromium firefox \
+        dbus-daemon dbus-tools glib2 gsettings-desktop-schemas dconf unzip procps-ng \
+        mesa-dri-drivers mesa-libEGL xorg-x11-server-Xwayland adwaita-icon-theme google-noto-sans-fonts \
+    && dnf clean all
+RUN useradd -m tester
+USER tester
+WORKDIR /home/tester

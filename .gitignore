@@ -1,0 +1,13 @@
+# Build
+dist/
+*.shell-extension.zip
+schemas/gschemas.compiled
+
+# Misc
+__pycache__/
+*.pyc
+node_modules/
+*.swp
+
+# Test results (tools/check-compat.sh, tools/container-test.sh, tools/chroot-test.sh)
+/compat/

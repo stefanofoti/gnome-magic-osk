@@ -1,0 +1,265 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the gnome-magic-osk package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: gnome-magic-osk\n"
+"Report-Msgid-Bugs-To: https://github.com/stefanofoti/gnome-magic-osk/issues\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Natural (as in GNOME)"
+msgstr ""
+
+msgid "Stretched"
+msgstr ""
+
+msgid "Full width"
+msgstr ""
+
+msgid "Automatic"
+msgstr ""
+
+msgid "Always"
+msgstr ""
+
+msgid "Manual only"
+msgstr ""
+
+msgid "Automatic choice"
+msgstr ""
+
+msgid "Italian"
+msgstr ""
+
+msgid "English (US)"
+msgstr ""
+
+msgid "German"
+msgstr ""
+
+msgid "Spanish"
+msgstr ""
+
+msgid "Portuguese"
+msgstr ""
+
+msgid "French (QWERTY)"
+msgstr ""
+
+msgid "Keyboard"
+msgstr ""
+
+msgid "Layout"
+msgstr ""
+
+msgid "Single layout"
+msgstr ""
+
+msgid "The same layout in every field and with every language"
+msgstr ""
+
+msgid "Keyboard layout"
+msgstr ""
+
+msgid ""
+"Automatic choice: the language of your first input source, otherwise English "
+"(US)"
+msgstr ""
+
+msgid "Number row"
+msgstr ""
+
+msgid ""
+"When off, digits are in ?123 and in the long press of the top letters, and "
+"the keyboard is lower"
+msgstr ""
+
+msgid "Open ?123 in numeric fields"
+msgstr ""
+
+msgid "Number, phone, digit and PIN fields"
+msgstr ""
+
+msgid "Size"
+msgstr ""
+
+msgid "Width in landscape"
+msgstr ""
+
+msgid "Width in portrait"
+msgstr ""
+
+msgid "Stretch factor"
+msgstr ""
+
+msgid "For the “Stretched” width: multiple of the natural width"
+msgstr ""
+
+msgid "Numeric layouts at natural width"
+msgstr ""
+
+msgid ""
+"Without the single layout: number, phone and digit layouts are not widened"
+msgstr ""
+
+msgid "Height in landscape"
+msgstr ""
+
+msgid "Fraction of the screen height"
+msgstr ""
+
+msgid "Height in portrait"
+msgstr ""
+
+msgid "Fraction of the rotated screen height"
+msgstr ""
+
+msgid "Suggestion bar"
+msgstr ""
+
+msgid ""
+"Completes words with ibus-typing-booster, if installed; takes height above "
+"the keys"
+msgstr ""
+
+msgid "Appearance"
+msgstr ""
+
+msgid "Space between keys"
+msgstr ""
+
+msgid "Pixels"
+msgstr ""
+
+msgid "Key corners"
+msgstr ""
+
+msgid "Radius in pixels, 0 = sharp corners"
+msgstr ""
+
+msgid "Font size"
+msgstr ""
+
+msgid "Text and icons on the keys"
+msgstr ""
+
+msgid "Hints on keys"
+msgstr ""
+
+msgid "Accented vowel and Shift character, in small"
+msgstr ""
+
+msgid "Highlight digits in numeric fields"
+msgstr ""
+
+msgid "Number, phone, digit and PIN fields: digit keys use the accent colour"
+msgstr ""
+
+msgid "Special keys"
+msgstr ""
+
+msgid "Tap on Super opens the overview"
+msgstr ""
+
+msgid "With a long press Super applies to the next key"
+msgstr ""
+
+msgid "Lock with a double tap"
+msgstr ""
+
+msgid "Ctrl and Alt stay active until tapped again"
+msgstr ""
+
+msgid "Repeat held keys"
+msgstr ""
+
+msgid "Arrows, Delete and space"
+msgstr ""
+
+msgid "Move the cursor with the space bar"
+msgstr ""
+
+msgid "Slide left or right on it; with Shift the text is selected"
+msgstr ""
+
+msgid "Back to the letters after a symbol"
+msgstr ""
+
+msgid "In ?123, with a space after a symbol; not after digits"
+msgstr ""
+
+msgid "Opening"
+msgstr ""
+
+msgid "Keyboard opening"
+msgstr ""
+
+msgid ""
+"Automatic: with a touchscreen. Manual only: swipe from the bottom edge or "
+"panel button"
+msgstr ""
+
+msgid "Panel button"
+msgstr ""
+
+msgid "Opens and closes the keyboard, even with a physical keyboard attached"
+msgstr ""
+
+msgid "Fix the on-screen keyboard in Chrome"
+msgstr ""
+
+msgid "Opens the keyboard when you tap a text field"
+msgstr ""
+
+msgid "Restore defaults"
+msgstr ""
+
+msgid "All settings go back to their default values"
+msgstr ""
+
+msgid "Restore"
+msgstr ""
+
+msgid "Restore defaults?"
+msgstr ""
+
+msgid "The excluded apps and the layout folder are cleared too."
+msgstr ""
+
+msgid "Cancel"
+msgstr ""
+
+msgid "Folder of personal layouts (empty: default)"
+msgstr ""
+
+msgid "Excluded apps"
+msgstr ""
+
+msgid ""
+"The keyboard does not open by itself in these apps; it can still be opened "
+"manually"
+msgstr ""
+
+msgid "Add app"
+msgstr ""
+
+msgid "No excluded apps"
+msgstr ""
+
+msgid "Remove"
+msgstr ""
+
+msgid "Search"
+msgstr ""
+
+msgid "On-screen keyboard"
+msgstr ""

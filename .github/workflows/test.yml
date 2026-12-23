@@ -1,0 +1,78 @@
+name: test
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_call:          # release.yml runs the same tests before publishing
+
+permissions:
+  contents: read
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npx --yes eslint@10 .
+      - run: python3 -I tools/validate-layout.py --row-width 26 layouts/*.json
+      - run: node --import ./tests/register.mjs --test tests/*.test.mjs
+
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: sudo apt-get update && sudo apt-get install -y libglib2.0-bin gettext
+      - run: tools/build.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: extension
+          path: dist/*.zip
+          if-no-files-found: error
+
+  ubuntu:
+    # headless GNOME Shell 50 and 51 in Ubuntu 26.04 and 26.10 chroots
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: extension
+          path: dist
+      - run: sudo apt-get update && sudo apt-get install -y debootstrap
+      - run: sudo tools/chroot-test.sh
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: results-ubuntu
+          path: compat/
+
+  fedora:
+    # headless GNOME Shell in Fedora containers; rawhide only warns about the next GNOME version
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    continue-on-error: ${{ matrix.release == 'rawhide' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        release: ['44', '45', rawhide]
+    env:
+      OSK_ENGINE: docker
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: extension
+          path: dist
+      - run: tools/container-test.sh fedora:${{ matrix.release }}
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: results-fedora-${{ matrix.release }}
+          path: compat/

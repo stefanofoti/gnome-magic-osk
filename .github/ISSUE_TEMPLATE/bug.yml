@@ -1,0 +1,42 @@
+name: Bug report
+description: Something does not work as described
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Do not post passwords or personal text. For a security problem see [SECURITY.md](https://github.com/stefanofoti/gnome-magic-osk/blob/main/SECURITY.md).
+  - type: input
+    id: shell
+    attributes:
+      label: GNOME Shell version and distribution
+      description: "`gnome-shell --version`"
+      placeholder: GNOME Shell 51.2, Fedora 45
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version of the extension
+      description: "`gnome-extensions info gnome-magic-osk@stefanofoti.github.io`"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens, and what you expected
+      description: Include the steps, the app and the type of field.
+    validations:
+      required: true
+  - type: dropdown
+    id: without
+    attributes:
+      label: Does it also happen with the extension disabled?
+      options: ["No", "Yes", "Not tried"]
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Messages in the journal
+      description: "`journalctl --user -b | grep -E 'gnome-magic-osk|keyboard.js'`. Read them before posting."
+      render: text

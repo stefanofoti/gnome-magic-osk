@@ -1,0 +1,31 @@
+/* gnome-magic-osk: styles loaded by the shell with the extension and removed when it is disabled. */
+
+/* First variant preselected in the long-press popup, in the accent colour */
+.keyboard-subkeys-boxpointer .keyboard-key.gnome-magic-osk-preselected {
+    color: -st-accent-fg-color;
+    background-color: -st-accent-color;
+}
+
+/* Small hint on the keys: 0.6 times the character; labels.js sets the opacity */
+#keyboard .keyboard-key .gnome-magic-osk-hint {
+    font-size: 0.6em;
+    font-weight: 500;
+    padding: 2px 6px 0;
+}
+
+/* Modifier locked with a double tap: latched style plus a bar under the label */
+#keyboard .keyboard-key.gnome-magic-osk-locked {
+    box-shadow: inset 0 -3px 0 0 -st-accent-fg-color;
+}
+
+/* Numeric hint: digits in the accent colour in number, phone and digit fields */
+#keyboard .keyboard-key.gnome-magic-osk-numeric {
+    color: -st-accent-fg-color;
+    background-color: -st-accent-color;
+}
+#keyboard .keyboard-key.gnome-magic-osk-numeric:hover {
+    background-color: st-lighten(-st-accent-color, 6%);
+}
+#keyboard .keyboard-key.gnome-magic-osk-numeric:active {
+    background-color: st-lighten(-st-accent-color, 12%);
+}
