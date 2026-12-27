@@ -43,7 +43,7 @@ In activation order:
 | `numeric-page` | Opens `?123` in numeric fields |
 | `repeat` | Repetition of held arrows, Delete and space |
 | `space-cursor` | Moves the cursor by sliding on the space bar |
-| `destroy-fix` | Works around a keyboard destroyed while open |
+| `destroy-fix` | Works around a keyboard destroyed while open or right after a key |
 | `visibility` | When the keyboard exists and opens; panel button; excluded apps |
 | `chrome-osk-fix` | Opens the keyboard on a tap in Chrome and Chromium |
 
@@ -148,6 +148,7 @@ With `chrome-osk-fix` on, a short one-finger tap on a focused Chrome window open
 | Bug | Observed in | Where |
 |---|---|---|
 | A keyboard destroyed while open leaves a `notify::height` handler behind, which logs "already disposed" at every height change | 51.2 | `destroy-fix.js` |
+| The shell crashes (segmentation fault in `notify_keyval_in_impl`, in the input thread of Mutter) if the keyboard is destroyed right after a key was sent: `KeyboardController.destroy` disposes of the virtual device while its events are still queued. The disposal is delayed | 50.1, 51.0, 51.2, also without the extension | `destroy-fix.js` |
 | ⌫ held keeps deleting after the finger is lifted, until the next tap on ⌫: the end of the gesture is ignored | 51.0 | `delete-fix.js` |
 | ⌫ does not delete the selection if the app does not report it, or reports it late | 50.1, 51.0 | `backspace.js` |
 | Emoji keys never shown (`_shouldShowEmoji`) | 51.2 | `fixed-layout.js` |
@@ -159,7 +160,6 @@ With `chrome-osk-fix` on, a short one-finger tap on a focused Chrome window open
 Not worked around:
 
 - Ctrl+Alt+Tab from the on-screen keyboard may log "CtrlAltTabPopup … already disposed". It has no other effect.
-- The shell may crash (segmentation fault in the input thread of Mutter) if the keyboard is destroyed right after one of its keys was pressed. Seen in 50.1 also with the extension disabled, and in 51.0. If the shell test "Keyboard destroyed while Ctrl+⌫ is held" runs into it, all the following tests fail with `ServiceUnknown`: run the tests again.
 
 ## Performance
 

@@ -194,6 +194,8 @@ export const priv = {
     syncEnabled: manager => manager._syncEnabled(),
     /** KeyboardController of the instance */
     controller: kb => kb?._keyboardController ?? null,
+    /** virtual keyboard (Clutter.VirtualInputDevice) that sends the keys of the controller */
+    virtualDevice: controller => controller?._virtualDevice ?? null,
     /** keyvals of the active modifiers (Ctrl 0xffe3, Alt 0xffe9, Super 0xffeb…) */
     modifiers: kb => [...(kb?._modifiers ?? [])],
     /** the layout has at least one key for this modifier (_setModifierEnabled needs it) */

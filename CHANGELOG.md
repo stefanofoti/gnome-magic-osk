@@ -45,6 +45,7 @@ First release, for GNOME Shell 50 and 51.
 - Excluded apps, where the keyboard does not open by itself.
 - Optional fix that opens the keyboard when a text field is tapped in Google Chrome and Chromium.
 - On the unlock screen, the keyboard opens on the password field even right after a physical keyboard is detached or after suspend.
+- Workaround for a crash of GNOME Shell when the keyboard goes away right after a key was sent, for example when a physical keyboard is attached.
 
 **Preferences**
 

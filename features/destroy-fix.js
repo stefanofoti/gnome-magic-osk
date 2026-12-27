@@ -12,15 +12,24 @@
 // is still Main.keyboard._keyboard, and the handler is disconnected.
 // The controller prototype is reached from an instance: on activation, or at the first _animateShowComplete (the
 // handler only exists from then on).
+//
+// The same wrap works around a crash of the shell. destroy() calls run_dispose() on the virtual input device, but
+// notify_keyval only queues the event for the input thread of Mutter: if the event is handled after the disposal,
+// Mutter reads freed state (segmentation fault in notify_keyval_in_impl). It happens when a key is sent right before
+// the destruction, as the release of a held Ctrl+⌫. The disposal is delayed, so that the queue empties first.
 
+import GLib from 'gi://GLib';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import {M, controllerPrototype, currentKeyboard, keyboardPrototype, priv} from '../hooks.js';
 import {Feature} from './feature.js';
+
+const DISPOSE_DELAY_MS = 500;
 
 export class DestroyFix extends Feature {
     constructor(hooks, settings) {
         super(hooks, settings, 'destroy fix');
         this._ctrlProto = null;
+        this._disposeIds = new Set();    // timers of the devices waiting for the disposal
     }
 
     enable() {
@@ -36,6 +45,10 @@ export class DestroyFix extends Feature {
     disable() {
         this.unwrap();
         this._ctrlProto = null;
+        // without run_dispose() the device goes with its last reference: the queued events hold one, so it is safe
+        for (const id of this._disposeIds)
+            GLib.source_remove(id);
+        this._disposeIds.clear();
     }
 
     _hookController(kb) {
@@ -48,8 +61,26 @@ export class DestroyFix extends Feature {
         const self = this;
         this.wrap(proto, M.controllerDestroy, original => function (...args) {
             self.safe(() => self._disconnectHeight(this));
-            return original.apply(this, args);
+            const device = self.safe(() => priv.virtualDevice(this), null);
+            if (!device)
+                return original.apply(this, args);
+            device.run_dispose = () => self._disposeLater(device);
+            try {
+                return original.apply(this, args);
+            } finally {
+                delete device.run_dispose;
+            }
         });
+    }
+
+    _disposeLater(device) {
+        const id = GLib.timeout_add(GLib.PRIORITY_DEFAULT, DISPOSE_DELAY_MS, () => {
+            this._disposeIds.delete(id);
+            // as upstream: a key still pressed is released now, not at the next garbage collection
+            device.run_dispose();
+            return GLib.SOURCE_REMOVE;
+        });
+        this._disposeIds.add(id);
     }
 
     /** Disconnects notify::height of the keyboard using this controller, if still connected. */
