@@ -123,6 +123,8 @@ See [all the settings](docs/settings.md).
 
 **The keyboard does not open when a physical keyboard or a mouse is in use.** This is how GNOME works. Set **Keyboard opening** to **Always**, or turn on the **Panel button**.
 
+**The login screen shows the standard keyboard of GNOME.** Extensions start only after the login, so this happens at every restart. When you unlock the screen later, you get this keyboard.
+
 **The keyboard does not open in Google Chrome or Chromium.** Turn on **Fix the on-screen keyboard in Chrome**. It has some [limits](docs/settings.md#chrome-and-chromium).
 
 **The desktop does not start or the keyboard is unusable.** See [how to recover](docs/development.md#if-the-keyboard-or-the-shell-no-longer-works).
