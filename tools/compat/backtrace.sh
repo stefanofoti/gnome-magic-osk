@@ -2,7 +2,8 @@
 # If a program of the test session crashed and left a core file in /tmp, writes its backtrace to /out/backtrace.txt.
 # Runs inside the container, at the end of run-in-container.sh. Needs gdb, and kernel.core_pattern=/tmp/core.%p on the
 # host (the CI sets it, see test.yml): distributions usually send the core files to a crash reporter instead.
-# The debug symbols are downloaded only here, after a crash; without them the names of the functions remain.
+# The rawhide image has the debug symbols of the shell (see Containerfile). The others are downloaded only here, after a
+# crash; without them the names of the functions remain.
 set -u
 cores=$(find /tmp -maxdepth 1 -name 'core.*' -type f 2>/dev/null | sort | head -n 3)
 [ -n "$cores" ] || exit 0
@@ -15,7 +16,7 @@ print() {          # core file, debuginfod on|off, seconds
         grep -vE '^(\[New LWP|Downloading|warning: )'
     return "${PIPESTATUS[0]}"
 }
-# first without symbols, which is quick and always works; then with them, if they arrive in time
+# first with the installed symbols only, which is quick and always works; then with all, if they arrive in time
 for core in $cores; do
     echo "=== $core"
     [ -r "$core" ] || { echo "not readable"; continue; }

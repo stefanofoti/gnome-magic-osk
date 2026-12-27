@@ -7,6 +7,14 @@ RUN dnf -y install --setopt=install_weak_deps=False \
         gnome-shell dbus-daemon dbus-tools glib2 gsettings-desktop-schemas mesa-dri-drivers mesa-libEGL \
         xorg-x11-server-Xwayland procps-ng dconf unzip glib2-devel python3 tar gettext gdb \
     && dnf clean all
+# DEBUG_SYMBOLS=1: a backtrace has the files and the lines too. If the symbols are missing the image is still good.
+ARG DEBUG_SYMBOLS=0
+RUN if [ "$DEBUG_SYMBOLS" = 1 ]; then \
+        dnf -y install --setopt=install_weak_deps=False dnf5-plugins \
+        && dnf -y debuginfo-install gnome-shell mutter glib2 \
+        || echo "debug symbols not installed"; \
+        dnf clean all; \
+    fi
 RUN useradd -m tester
 USER tester
 WORKDIR /home/tester

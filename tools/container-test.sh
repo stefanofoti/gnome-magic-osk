@@ -32,7 +32,8 @@ for image in "${IMAGES[@]}"; do
     rm -rf "$out"; mkdir -p "$out"
     [ "$ENGINE" = docker ] && chmod a+rwx "$out"    # Docker: the container writes as tester
     echo "== $image: image osk-compat:$name ($ENGINE)" >&2
-    $ENGINE build -q -t "osk-compat:$name" --build-arg "IMAGE=$full" -f tools/compat/Containerfile tools/compat >/dev/null
+    symbols=0; [[ $image == *rawhide* ]] && symbols=1     # the development version is the one that may crash
+    $ENGINE build -q -t "osk-compat:$name" --build-arg "IMAGE=$full" --build-arg "DEBUG_SYMBOLS=$symbols" -f tools/compat/Containerfile tools/compat >/dev/null
     version=$($ENGINE run --rm "osk-compat:$name" rpm -q --qf '%{VERSION}-%{RELEASE}' gnome-shell)
     echo "== $image: gnome-shell $version, testing" >&2
     timeout 900 $ENGINE run --rm --ulimit core=-1 "${USER_ARGS[@]}" \
