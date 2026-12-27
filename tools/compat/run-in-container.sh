@@ -1,7 +1,8 @@
 #!/bin/bash
 # Runs inside the container or chroot: installs the extension from the zip, starts headless GNOME Shell on private
 # buses, runs the tests of osk-test.js and the measurements of perf.js and writes to /out: results.tsv (tests and
-# checks of the measurements), timings.tsv (indicative times), shell.log, warnings.txt.
+# checks of the measurements), timings.tsv (indicative times), shell.log, warnings.txt and, after a crash, backtrace.txt
+# (backtrace.sh).
 # Mounts: /zip (the zip of the extension), /tests (tools/compat), /out (results).
 set -u
 export XDG_RUNTIME_DIR=/tmp/xdg; mkdir -p -m 700 "$XDG_RUNTIME_DIR"
@@ -127,5 +128,6 @@ while row=$(val "oskPerf.row($i)"); [ -n "$row" ]; do
     i=$((i + 1))
 done
 grep -E "gnome-magic-osk|JS ERROR" $OUT/shell.log | head -20 > $OUT/warnings.txt
+bash /tests/backtrace.sh
 record "Run completed" "PASS	all the tests ran"      # report.sh requires it as the last line
 '

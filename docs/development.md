@@ -2,7 +2,7 @@
 
 Read [`architecture.md`](architecture.md) for how the code works and [`CONTRIBUTING.md`](../CONTRIBUTING.md) for the rules.
 
-The project is called `gnome-magic-osk`. The UUID is `gnome-magic-osk@stefanofoti.github.io`; the schema id, the file names, the CSS classes and the journal prefix use the same name.
+The name shown to users is "Gnome Magic OSK". The repository is `gnome-magic-osk`. The UUID is `gnome-magic-osk@stefanofoti.github.io`; the schema id, the file names, the CSS classes and the journal prefix use the same name.
 
 ## Build
 
@@ -43,7 +43,8 @@ Run `tools/build.sh` first. Results go to `compat/<image>/test/`:
 - `report.md`: the tests, with the times and the warnings of the shell;
 - `results.tsv`: the tests, `PASS` or `FAIL`; without a final `Run completed` line the run counts as failed;
 - `timings.tsv`: times, only indicative;
-- `shell.log`: full log.
+- `shell.log`: full log;
+- `backtrace.txt`: only after a crash in a container, if the core files stay in it (`sudo sysctl -w kernel.core_pattern=/tmp/core.%p` on the host, until the next restart; the CI does it).
 
 The tests are in `tools/compat/osk-test.js`. `tools/compat/perf.js` checks the [performance rules](architecture.md#performance).
 

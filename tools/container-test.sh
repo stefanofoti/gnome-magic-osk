@@ -8,7 +8,8 @@
 # First: tools/build.sh or tools/container-build.sh.
 # Engine: podman or docker (tools/compat/engine.sh; OSK_ENGINE to choose it).
 # Without access to the Fedora images: tools/chroot-test.sh (Ubuntu chroots, same tests).
-# Results in compat/<image>/test/: report.md, results.tsv, timings.tsv, shell.log.
+# Results in compat/<image>/test/: report.md, results.tsv, timings.tsv, shell.log and, after a crash,
+# backtrace.txt (needs kernel.core_pattern=/tmp/core.%p on the host: see tools/compat/backtrace.sh).
 # Limits: no IBus, no apps, no real touch, no screenshots (without a GPU the shell uses a surfaceless renderer and
 # screenshots are empty).
 # Version validation is disabled in the container: the tests also run where metadata.json does not declare the
@@ -34,7 +35,7 @@ for image in "${IMAGES[@]}"; do
     $ENGINE build -q -t "osk-compat:$name" --build-arg "IMAGE=$full" -f tools/compat/Containerfile tools/compat >/dev/null
     version=$($ENGINE run --rm "osk-compat:$name" rpm -q --qf '%{VERSION}-%{RELEASE}' gnome-shell)
     echo "== $image: gnome-shell $version, testing" >&2
-    timeout 900 $ENGINE run --rm "${USER_ARGS[@]}" \
+    timeout 900 $ENGINE run --rm --ulimit core=-1 "${USER_ARGS[@]}" \
         -v "$ZIP:/zip:ro$VOL_OPT" -v "$REPO/tools/compat:/tests:ro$VOL_OPT" -v "$out:/out${VOL_OPT/,/:}" \
         "osk-compat:$name" bash /tests/run-in-container.sh > "$out/container.log" 2>&1 || true
     write_report "$out" "$image (gnome-shell $version)" || status=1

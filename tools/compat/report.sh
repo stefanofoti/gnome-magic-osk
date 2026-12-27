@@ -25,6 +25,10 @@ write_report() {
         if [ -s "$out/warnings.txt" ]; then
             echo; echo "Warnings in the shell log:"; echo; sed 's/^/    /' "$out/warnings.txt"
         fi
+        if [ -s "$out/backtrace.txt" ]; then
+            echo; echo "Crash (all the threads are in backtrace.txt):"; echo
+            sed '/^== all threads ==/,$d; s/^/    /' "$out/backtrace.txt" | head -n 80
+        fi
     } > "$out/report.md"
     cat "$out/report.md"; echo
     [ -s "$out/results.tsv" ] && ! awk -F'\t' '$2 != "PASS" {bad = 1} END {exit !bad}' "$out/results.tsv"

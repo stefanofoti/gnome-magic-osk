@@ -70,6 +70,8 @@ jobs:
         with:
           name: extension
           path: dist
+      # core files stay in the container, where backtrace.sh reads them
+      - run: sudo sysctl -w kernel.core_pattern=/tmp/core.%p
       - run: tools/container-test.sh fedora:${{ matrix.release }}
       - if: always()
         uses: actions/upload-artifact@v7
