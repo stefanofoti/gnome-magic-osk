@@ -114,7 +114,7 @@ The extension depends on private code that may change at every GNOME release.
 
 1. Set `version-name` in `metadata.json` and write the section of that version in `CHANGELOG.md`, with the date in place of "Unreleased" (only a pre-release may keep it).
 2. Check them with `python3 -I tools/release-notes.py v0.1.0`, which prints the release notes.
-3. Push the tag `v0.1.0`. The `release` workflow runs all the tests and publishes the zip with its checksum. A suffix such as `v0.1.0-rc.1` makes a pre-release.
+3. Push the tag `v0.1.0`. The `release` workflow runs the tests on the supported versions (not on rawhide, which only runs at every push) and publishes the zip with its checksum. A suffix such as `v0.1.0-rc.1` makes a pre-release.
 
 ### extensions.gnome.org
 

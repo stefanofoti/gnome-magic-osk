@@ -5,6 +5,11 @@ on:
     branches: ['**']
   pull_request:
   workflow_call:          # release.yml runs the same tests before publishing
+    inputs:
+      supported-only:
+        description: Skip rawhide, which only warns about the next GNOME version
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -61,7 +66,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        release: ['44', '45', rawhide]
+        release: ${{ fromJSON(inputs.supported-only && '["44", "45"]' || '["44", "45", "rawhide"]') }}
     env:
       OSK_ENGINE: docker
     steps:
