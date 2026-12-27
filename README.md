@@ -1,4 +1,4 @@
-# gnome-magic-osk
+# Gnome Magic OSK
 
 **A better on-screen keyboard for GNOME**, for tablets and 2-in-1 laptops: big keys across the whole screen, word suggestions, and the keys that GNOME leaves out, such as arrows, Tab, Ctrl and Alt.
 
@@ -30,7 +30,7 @@ Slide left or right on it to fix a typo, without aiming at the text.
 
 ### Before and after
 
-| GNOME | gnome-magic-osk |
+| GNOME | Gnome Magic OSK |
 |---|---|
 | ![The default keyboard of GNOME: narrow keys in the middle of the screen](docs/images/gnome-default.png) | ![The keyboard of the extension, at full width](docs/images/keyboard.png) |
 
@@ -103,7 +103,7 @@ Then run the command of step 2 and go on from there. To build without containers
 
 ## Settings
 
-Open the **Extensions** app and choose the settings of gnome-magic-osk, or run:
+Open the **Extensions** app and choose the settings of Gnome Magic OSK, or run:
 
 ```bash
 gnome-extensions prefs gnome-magic-osk@stefanofoti.github.io

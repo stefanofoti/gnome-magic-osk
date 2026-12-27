@@ -1,6 +1,6 @@
 {
   "uuid": "gnome-magic-osk@stefanofoti.github.io",
-  "name": "gnome-magic-osk",
+  "name": "Gnome Magic OSK",
   "description": "Improves the on-screen keyboard of GNOME on tablets and 2-in-1 devices: full-width keys, one layout everywhere (Italian, US English, German, Spanish, Portuguese or French), Ctrl, Alt and Super with every key, accented letters with a long press. Word suggestions need the ibus-typing-booster package. Also active on the unlock screen, where the on-screen keyboard is needed to type the password.",
   "shell-version": ["50", "51"],
   "session-modes": ["user", "unlock-dialog"],
