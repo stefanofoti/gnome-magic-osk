@@ -61,11 +61,11 @@ export default class GnomeMagicOskExtension extends Extension {
         this._activate(report);
     }
 
-    // session-modes includes unlock-dialog: the on-screen keyboard is needed to type the password on the
-    // unlock screen, so the extension stays enabled there too. The handlers that follow what is typed or tapped
-    // outside the keyboard (auto-caps.js, chrome-osk-fix.js) are disconnected while the screen is locked.
-    // disable() restores everything.
     disable() {
+        // session-modes includes unlock-dialog: the on-screen keyboard is needed to type the password on the
+        // unlock screen, so the extension stays enabled there too. The handlers that follow what is typed or tapped
+        // outside the keyboard (auto-caps.js, chrome-osk-fix.js) are disconnected while the screen is locked.
+        // disable() restores everything.
         this._deactivate();
         this._watcher?.destroy();
         this._watcher = null;

@@ -74,6 +74,8 @@ export class LayoutSource {
     /** Problem of the layout in the file, or null. */
     _check(file) {
         try {
+            // synchronous on purpose: upstream builds the keys synchronously (_updateLayout) and needs the outcome.
+            // The file is a few KB, and it is read once: the outcome is remembered (see resolve)
             return checkLayout(new TextDecoder().decode(file.load_contents(null)[1]));
         } catch (e) {
             return e.message;

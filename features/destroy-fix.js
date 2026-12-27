@@ -76,7 +76,9 @@ export class DestroyFix extends Feature {
     _disposeLater(device) {
         const id = GLib.timeout_add(GLib.PRIORITY_DEFAULT, DISPOSE_DELAY_MS, () => {
             this._disposeIds.delete(id);
-            // as upstream: a key still pressed is released now, not at the next garbage collection
+            // run_dispose() is the call of upstream (KeyboardController.destroy), only made later. It is needed: if
+            // the keyboard goes away while a key is held (a physical keyboard is attached), only the disposal
+            // releases that key; without it the key would stay pressed until the next garbage collection.
             device.run_dispose();
             return GLib.SOURCE_REMOVE;
         });
